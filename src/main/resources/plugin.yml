@@ -1,0 +1,36 @@
+name: MultipleScoreboards
+version: ${version}
+main: ro.blazemc.multiplescoreboards.MultipleScoreboards
+api-version: "26.1.2"
+folia-supported: false
+authors: [BlazeMC]
+website: https://www.blazemc.ro
+description: Independent per-world scoreboards with a TAB-style configuration system.
+softdepend:
+  - PlaceholderAPI
+  - LuckPerms
+  - Vault
+  - TAB
+load: POSTWORLD
+commands:
+  msb:
+    description: MultipleScoreboards administration command
+    usage: /msb [reload|debug|show|reset|list|enabledimensionsync]
+    aliases: [multiplescoreboards, multiplesb]
+permissions:
+  multiplescoreboards.admin:
+    description: Full access to MultipleScoreboards commands
+    default: op
+    children:
+      multiplescoreboards.reload: true
+      multiplescoreboards.debug: true
+      multiplescoreboards.show: true
+  multiplescoreboards.reload:
+    description: Reload plugin configuration
+    default: op
+  multiplescoreboards.debug:
+    description: View assigned scoreboard diagnostics
+    default: op
+  multiplescoreboards.show:
+    description: Force or reset a player's scoreboard
+    default: op
