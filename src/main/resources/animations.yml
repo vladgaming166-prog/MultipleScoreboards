@@ -1,0 +1,31 @@
+# MultipleScoreboards animations (TAB-compatible)
+#
+# change-interval is in milliseconds.
+# Use an animation anywhere with %animation:name%
+# Frames are global (one scheduler for the whole server).
+# Placeholders inside frames are resolved per-player at render time.
+
+animations:
+  server-name:
+    change-interval: 200
+    texts:
+      - "&a&lBlazeMC"
+      - "&2&lBlazeMC"
+      - "&a&lB&2&llazeMC"
+      - "&2&lB&a&llazeMC"
+
+  welcome:
+    change-interval: 300
+    texts:
+      - "&aWelcome!"
+      - "&2Welcome!"
+      - "&eWelcome!"
+
+  rainbow:
+    change-interval: 100
+    texts:
+      - "&cR&6a&ei&an&bb&9o&dw"
+      - "&6R&ea&ai&bn&9b&do&cw"
+      - "&eR&aa&bi&9n&db&co&6w"
+      - "&aR&bi&9n&db&co&6w&e "
+      - "&bR&9a&di&cn&6b&eo&aw"

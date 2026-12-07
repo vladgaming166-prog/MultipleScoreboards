@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+}
+
+group = 'ro.blazemc'
+version = '1.0.0'
+description = 'Per-world TAB-style scoreboards for Paper'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'extendedclip-releases'
+        url = 'https://repo.extendedclip.com/releases/'
+    }
+    maven {
+        name = 'extendedclip-placeholderapi'
+        url = 'https://repo.extendedclip.com/content/repositories/placeholderapi/'
+    }
+}
+
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+    compileOnly 'me.clip:placeholderapi:2.11.6'
+}
+
+tasks.named('jar', Jar) {
+    archiveBaseName.set('MultipleScoreboards')
+    archiveVersion.set(project.version.toString())
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+    options.compilerArgs.add('-Xlint:none')
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties props
+    filteringCharset = 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand props
+    }
+}
+
+tasks.register('printJarPath') {
+    dependsOn tasks.named('jar')
+    doLast {
+        def jar = tasks.named('jar', Jar).get().archiveFile.get().asFile
+        println "COMPILED_JAR=${jar.absolutePath}"
+    }
+}

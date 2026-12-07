@@ -1,0 +1,145 @@
+# MultipleScoreboards - TAB-style scoreboard configuration
+#
+# Scoreboards are checked from top to bottom (TAB chaining).
+# The first matching scoreboard is displayed. Use "priority" to override order.
+# display-condition supports TAB short format:
+#   "%world%=lobby"                  equals
+#   "%world%!=lobby"                 not equals
+#   "%world%=lobby|%world%=hub"      OR
+#   "%world%=lobby;%permission%"     AND using ";"
+#   permission:some.node             permission check
+#   !permission:some.node            missing permission
+#   "%ping%>=50"                     numeric comparisons
+#   "%world%<-lobby"                 contains
+#   "%world%|-lobby-"                starts with
+#   "%world%-|_nether"               ends with
+#
+# YAML lists are AND'ed. Named conditions can be referenced by name
+# or with %condition:name% inside lines, titles and other conditions.
+#
+# Line syntax (TAB-compatible):
+#   "left text"
+#   "left text||right text"          right-aligned text on 1.20.3+
+#   "left text||right text||12"      custom score number on older clients
+#
+# Animations: %animation:name%  (defined in animations.yml)
+# Placeholders: PlaceholderAPI when installed, plus built-in %player%, %world%,
+# %online%, %max_players%, %ping%, %server%.
+
+settings:
+  enabled: true
+  server-name: "BlazeMC"
+  # How often player placeholders and conditions are refreshed.
+  update-interval-ticks: 20
+  condition-check-interval-ticks: 20
+  # Minecraft clients only render 15 sidebar lines.
+  max-lines: 15
+  # Used when no scoreboard matches. Leave empty to hide the sidebar instead
+  # (when hide-when-no-match is true).
+  fallback-scoreboard: ""
+  hide-when-no-match: true
+  # If nothing matches, keep showing the scoreboard from the previous world.
+  keep-last-when-no-match: false
+  # Delay applying a scoreboard after join (TAB equivalent of delay-on-join-milliseconds).
+  delay-on-join-milliseconds: 0
+  # Hide the red sidebar numbers on 1.20.3+ when a line has no right-side text.
+  hide-score-numbers: true
+  # If another plugin replaces our Bukkit scoreboard, take it back.
+  # Leave false when using TAB's scoreboard at the same time (see README).
+  reclaim-stolen-scoreboards: false
+  warn-if-tab-present: true
+
+compatibility:
+  # Logged on startup and included in /msb debug. Both plugins can send a sidebar.
+  tab-conflict-warning: true
+
+messages:
+  prefix: "&8[&aMSB&8]&r "
+  no-permission: "&cYou do not have permission to do that."
+  player-only: "&cThis command can only be used by a player."
+  player-not-found: "&cPlayer &f{player} &cwas not found."
+  reload-success: "&aConfiguration reloaded. Applied {scoreboards} scoreboard(s) to {players} player(s)."
+  reload-failed: "&cReload failed. The previous configuration is still active. Check console."
+  unknown-subcommand: "&cUnknown subcommand. Use &f/msb &cfor help."
+  scoreboard-missing: "&cScoreboard &f{scoreboard} &cdoes not exist. Use &f/msb list&c."
+  show-success: "&aForced scoreboard &f{scoreboard} &afor &f{player}&a."
+  reset-success: "&aCleared forced scoreboard for &f{player}&a. Automatic selection restored."
+  list-header: "&aConfigured scoreboards &7({count})&a:"
+  list-entry: "&8- &f{name} &8(priority {priority}&8) &7{condition}"
+  list-empty: "&cNo scoreboards are configured."
+  disabled: "&cScoreboards are disabled in config.yml (settings.enabled)."
+  usage-show: "&eUsage: &f/msb show <player> <scoreboard>"
+  usage-reset: "&eUsage: &f/msb reset <player>"
+
+# Named conditions (TAB-like). type: AND or OR.
+conditions:
+  in-lobby:
+    type: OR
+    conditions:
+      - "%world%=lobby"
+      - "%world%=hub"
+    true: "true"
+    false: "false"
+
+scoreboards:
+  lobby:
+    display-condition:
+      - "%world%=lobby"
+    priority: 100
+    title: "%animation:server-name%"
+    lines:
+      - "&7&m--------------------"
+      - "%animation:welcome%"
+      - "&fWelcome, &a%player%"
+      - ""
+      - "&fRank: &a%luckperms_prefix%"
+      - "&fPlayers: &a%online%&7/&a%max_players%"
+      - ""
+      - "&ewww.blazemc.ro"
+      - "&7&m--------------------"
+
+  survival:
+    display-condition:
+      - "%world%=survival"
+    priority: 90
+    title: "&2&lBlazeMC Survival"
+    lines:
+      - "&7&m--------------------"
+      - "&fPlayer: &a%player%"
+      - "&fWorld: &a%world%"
+      - ""
+      - "&fBalance: &a%vault_eco_balance%"
+      - "&fKills: &a%statistic_player_kills%"
+      - "&fDeaths: &c%statistic_deaths%"
+      - ""
+      - "&2play.blazemc.ro"
+      - "&7&m--------------------"
+
+  pvp:
+    display-condition:
+      - "%world%=pvp"
+    priority: 90
+    title: "&c&lBlazeMC PvP"
+    lines:
+      - "&7&m--------------------"
+      - "&fWelcome to PvP!"
+      - "&fKills: &c%statistic_player_kills%"
+      - "&fDeaths: &c%statistic_deaths%"
+      - "&fPing: &c%ping%ms"
+      - ""
+      - "%animation:rainbow%"
+      - "&7&m--------------------"
+
+  # Catch-all example (TAB chaining): a board with no display-condition matches
+  # everyone who did not match a board above. Uncomment to use it, or set
+  # settings.fallback-scoreboard to an existing board name instead.
+  # default:
+  #   priority: 0
+  #   title: "%animation:server-name%"
+  #   lines:
+  #     - "&7&m--------------------"
+  #     - "&fPlayer: &a%player%"
+  #     - "&fWorld: &a%world%"
+  #     - "&fOnline: &a%online%"
+  #     - "&7play.blazemc.ro"
+  #     - "&7&m--------------------"
