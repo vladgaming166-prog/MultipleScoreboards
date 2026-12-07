@@ -3,7 +3,6 @@ package ro.blazemc.multiplescoreboards.scoreboard;
 import io.papermc.paper.scoreboard.numbers.NumberFormat;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
@@ -271,10 +270,7 @@ public final class ScoreboardRenderer {
         }
     }
 
-    @SuppressWarnings("deprecation")
     private static String uniqueEntry(int index) {
-        ChatColor[] colors = ChatColor.values();
-        ChatColor color = colors[index % 16];
-        return color.toString() + ChatColor.RESET;
+        return "§" + Integer.toHexString(index) + "§r";
     }
 }

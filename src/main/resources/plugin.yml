@@ -1,7 +1,7 @@
 name: MultipleScoreboards
 version: ${version}
 main: ro.blazemc.multiplescoreboards.MultipleScoreboards
-api-version: "1.21"
+api-version: "26.3"
 folia-supported: false
 authors: [BlazeMC]
 website: https://www.blazemc.ro

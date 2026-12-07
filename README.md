@@ -6,14 +6,21 @@ This is an independent implementation. It does not include TAB source code. TAB-
 
 ## Requirements
 
-- Paper 1.21.x (compiled against Paper API 1.21.4)
-- Java 21+
+- Paper **26.x** (compiled against Paper API 26.3)
+- Java 25+ (required by Paper 26.x)
 - PlaceholderAPI (optional but recommended)
 - LuckPerms / Vault placeholders work through PlaceholderAPI expansions
 
+## Download (Paper 26.3)
+
+Plugin JAR: `dist/MultipleScoreboards-1.0.0-paper-26.3.jar`
+
+Direct download (this branch):
+https://github.com/vladgaming166-prog/MultipleScoreboards/raw/cursor/multiplescoreboards-plugin-fa81/dist/MultipleScoreboards-1.0.0-paper-26.3.jar
+
 ## Installation
 
-1. Build the plugin (see below) or use `build/libs/MultipleScoreboards-1.0.0.jar`.
+1. Download the Paper 26.3 plugin JAR (see above) or build it yourself.
 2. Place the JAR in the server `plugins/` folder.
 3. Restart the server once so `config.yml` and `animations.yml` are generated.
 4. Edit those files, then run `/msb reload`.
@@ -29,11 +36,14 @@ chmod +x gradlew
 ./gradlew build
 ```
 
-The compiled plugin is:
+The compiled Paper 26.3 plugin is:
 
 ```text
-build/libs/MultipleScoreboards-1.0.0.jar
+build/libs/MultipleScoreboards-1.0.0-paper-26.3.jar
+dist/MultipleScoreboards-1.0.0-paper-26.3.jar
 ```
+
+Target: Paper 26.3 API, Java 25. Older 1.21.x Paper servers will refuse this JAR because `api-version` is `26.3`.
 
 ## Commands
 

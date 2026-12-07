@@ -4,11 +4,11 @@ plugins {
 
 group = 'ro.blazemc'
 version = '1.0.0'
-description = 'Per-world TAB-style scoreboards for Paper'
+description = 'Per-world TAB-style scoreboards for Paper 26.x'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 
@@ -29,18 +29,19 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT'
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
     compileOnly 'me.clip:placeholderapi:2.11.6'
 }
 
 tasks.named('jar', Jar) {
     archiveBaseName.set('MultipleScoreboards')
+    archiveClassifier.set('paper-26.3')
     archiveVersion.set(project.version.toString())
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 21
+    options.release = 25
     options.compilerArgs.add('-Xlint:none')
 }
 
