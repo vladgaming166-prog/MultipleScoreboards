@@ -15,7 +15,7 @@ load: POSTWORLD
 commands:
   msb:
     description: MultipleScoreboards administration command
-    usage: /msb [reload|debug|show|reset|list]
+    usage: /msb [reload|debug|show|reset|list|enabledimensionsync]
     aliases: [multiplescoreboards, multiplesb]
 permissions:
   multiplescoreboards.admin:

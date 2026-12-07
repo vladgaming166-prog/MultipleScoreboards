@@ -14,6 +14,7 @@ public final class PluginSettings {
     private final boolean hideScoreNumbers;
     private final boolean reclaimStolenScoreboards;
     private final boolean warnIfTabPresent;
+    private final boolean dimensionSync;
 
     public PluginSettings(
             boolean enabled,
@@ -27,7 +28,8 @@ public final class PluginSettings {
             int delayOnJoinMilliseconds,
             boolean hideScoreNumbers,
             boolean reclaimStolenScoreboards,
-            boolean warnIfTabPresent
+            boolean warnIfTabPresent,
+            boolean dimensionSync
     ) {
         this.enabled = enabled;
         this.serverName = serverName;
@@ -41,6 +43,7 @@ public final class PluginSettings {
         this.hideScoreNumbers = hideScoreNumbers;
         this.reclaimStolenScoreboards = reclaimStolenScoreboards;
         this.warnIfTabPresent = warnIfTabPresent;
+        this.dimensionSync = dimensionSync;
     }
 
     public boolean enabled() {
@@ -93,5 +96,9 @@ public final class PluginSettings {
 
     public boolean warnIfTabPresent() {
         return warnIfTabPresent;
+    }
+
+    public boolean dimensionSync() {
+        return dimensionSync;
     }
 }

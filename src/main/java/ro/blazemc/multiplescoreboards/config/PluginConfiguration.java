@@ -86,7 +86,7 @@ public final class PluginConfiguration {
 
     public static PluginConfiguration empty() {
         return new PluginConfiguration(
-                new PluginSettings(true, "Server", 20, 20, 15, "", true, false, 0, true, false, true),
+                new PluginSettings(true, "Server", 20, 20, 15, "", true, false, 0, true, false, true, false),
                 Messages.defaults(),
                 new LinkedHashMap<>(),
                 new LinkedHashMap<>(),

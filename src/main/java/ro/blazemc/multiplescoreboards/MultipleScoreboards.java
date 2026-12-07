@@ -45,7 +45,7 @@ public final class MultipleScoreboards extends JavaPlugin {
         this.animationEngine.reload(configuration().animations());
 
         this.placeholders = new PlaceholderService(getLogger(), animationEngine, this::configuration);
-        this.conditions = new ConditionEvaluator(placeholders, this::configuration);
+        this.conditions = new ConditionEvaluator(placeholders, this::configuration, this::dimensionSync);
         this.placeholders.setConditionEvaluator(conditions);
 
         this.sessions = new SessionRegistry();
@@ -138,5 +138,20 @@ public final class MultipleScoreboards extends JavaPlugin {
 
     public AnimationEngine animations() {
         return animationEngine;
+    }
+
+    public boolean dimensionSync() {
+        return configManager != null && configManager.dimensionSync();
+    }
+
+    public boolean setDimensionSync(boolean enabled) {
+        if (configManager == null) {
+            return false;
+        }
+        boolean saved = configManager.setDimensionSync(enabled);
+        if (scoreboards != null) {
+            scoreboards.reapplyAll(true);
+        }
+        return saved;
     }
 }

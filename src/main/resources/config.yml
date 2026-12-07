@@ -49,6 +49,9 @@ settings:
   hide-when-no-match: true
   # If nothing matches, keep showing the scoreboard from the previous world.
   keep-last-when-no-match: false
+  # When true, world_nether and world_the_end use the same scoreboard as world
+  # (and survival_nether uses survival, etc.). Toggle with /msb enabledimensionsync.
+  dimension-sync: false
   # Delay applying a scoreboard after join (TAB equivalent of delay-on-join-milliseconds).
   delay-on-join-milliseconds: 0
   # Hide the red sidebar numbers on 1.20.3+ when a line has no right-side text.
@@ -79,6 +82,10 @@ messages:
   disabled: "&cScoreboards are disabled in config.yml (settings.enabled)."
   usage-show: "&eUsage: &f/msb show <player> <scoreboard>"
   usage-reset: "&eUsage: &f/msb reset <player>"
+  usage-dimension-sync: "&eUsage: &f/msb enabledimensionsync <true|false>"
+  dimension-sync-enabled: "&aDimension sync enabled. world_nether and world_the_end now use the overworld scoreboard."
+  dimension-sync-disabled: "&eDimension sync disabled. Nether and end use their own conditions again."
+  dimension-sync-status: "&7Dimension sync is currently &f{state}&7."
 
 # Named conditions (TAB-like). type: AND or OR.
 conditions:

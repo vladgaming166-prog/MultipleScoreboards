@@ -55,8 +55,11 @@ Target: Paper 26.1.2 API, Java 25. `api-version` is `26.1.2`, so this JAR loads 
 | `/msb debug [player]` | `multiplescoreboards.debug` | Show the assigned board, world, force state, TAB conflict, PlaceholderAPI hook |
 | `/msb show <player> <scoreboard>` | `multiplescoreboards.show` | Force a scoreboard (ignores conditions until reset) |
 | `/msb reset <player>` | `multiplescoreboards.show` | Clear a forced board and return to automatic selection |
+| `/msb enabledimensionsync <true\|false>` | `multiplescoreboards.admin` / `reload` | Make `world_nether` and `world_the_end` use the same scoreboard as `world` |
 
 `multiplescoreboards.admin` grants every subcommand. Tab completion is included.
+
+With dimension sync on, `%world%=world` also matches `world_nether` and `world_the_end`. The same rule applies to custom groups (`survival_nether` → `survival`). Lines still show the real world name. Toggle persists in `data.yml`.
 
 ## Configuration overview
 

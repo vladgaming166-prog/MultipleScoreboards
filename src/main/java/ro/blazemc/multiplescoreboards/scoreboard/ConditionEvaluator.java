@@ -5,6 +5,7 @@ import ro.blazemc.multiplescoreboards.config.NamedCondition;
 import ro.blazemc.multiplescoreboards.config.PluginConfiguration;
 import ro.blazemc.multiplescoreboards.config.ScoreboardDefinition;
 import ro.blazemc.multiplescoreboards.placeholder.PlaceholderService;
+import ro.blazemc.multiplescoreboards.world.WorldDimensions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,10 +23,16 @@ public final class ConditionEvaluator {
 
     private final PlaceholderService placeholders;
     private final Supplier<PluginConfiguration> configuration;
+    private final Supplier<Boolean> dimensionSync;
 
-    public ConditionEvaluator(PlaceholderService placeholders, Supplier<PluginConfiguration> configuration) {
+    public ConditionEvaluator(
+            PlaceholderService placeholders,
+            Supplier<PluginConfiguration> configuration,
+            Supplier<Boolean> dimensionSync
+    ) {
         this.placeholders = placeholders;
         this.configuration = configuration;
+        this.dimensionSync = dimensionSync;
     }
 
     public boolean matches(Player player, ScoreboardDefinition definition) {
@@ -193,7 +200,11 @@ public final class ConditionEvaluator {
         if (raw == null) {
             return "";
         }
-        return placeholders.resolve(player, raw);
+        String text = raw;
+        if (Boolean.TRUE.equals(dimensionSync.get()) && player != null && player.getWorld() != null && text.contains("%world%")) {
+            text = text.replace("%world%", WorldDimensions.overworldName(player.getWorld().getName()));
+        }
+        return placeholders.resolve(player, text);
     }
 
     private static String findOperator(String expression) {

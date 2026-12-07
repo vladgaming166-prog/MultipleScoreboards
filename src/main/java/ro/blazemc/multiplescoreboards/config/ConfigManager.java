@@ -20,11 +20,14 @@ public final class ConfigManager {
 
     private final MultipleScoreboards plugin;
     private final File animationsFile;
+    private final File dataFile;
     private volatile PluginConfiguration current = PluginConfiguration.empty();
+    private volatile boolean dimensionSync;
 
     public ConfigManager(MultipleScoreboards plugin) {
         this.plugin = plugin;
         this.animationsFile = new File(plugin.getDataFolder(), "animations.yml");
+        this.dataFile = new File(plugin.getDataFolder(), "data.yml");
     }
 
     public PluginConfiguration current() {
@@ -44,6 +47,7 @@ public final class ConfigManager {
             FileConfiguration yaml = plugin.getConfig();
             YamlConfiguration animationsYaml = loadAnimations();
             current = parse(yaml, animationsYaml);
+            dimensionSync = loadDimensionSync(current.settings().dimensionSync());
             return true;
         } catch (Exception exception) {
             plugin.getLogger().log(Level.SEVERE, "Failed to load configuration. Keeping the previous snapshot.", exception);
@@ -87,7 +91,8 @@ public final class ConfigManager {
                 section.getInt("delay-on-join-milliseconds", 0),
                 section.getBoolean("hide-score-numbers", true),
                 section.getBoolean("reclaim-stolen-scoreboards", false),
-                warnTab
+                warnTab,
+                section.getBoolean("dimension-sync", false)
         );
     }
 
@@ -217,5 +222,46 @@ public final class ConfigManager {
             animations.put(definition.key(), definition);
         }
         return animations;
+    }
+
+    public boolean dimensionSync() {
+        return dimensionSync;
+    }
+
+    public boolean setDimensionSync(boolean enabled) {
+        this.dimensionSync = enabled;
+        YamlConfiguration yaml = new YamlConfiguration();
+        if (dataFile.exists()) {
+            try {
+                yaml.load(dataFile);
+            } catch (Exception exception) {
+                plugin.getLogger().log(Level.WARNING, "Could not read data.yml before saving dimension-sync.", exception);
+            }
+        }
+        yaml.set("dimension-sync", enabled);
+        try {
+            yaml.save(dataFile);
+            return true;
+        } catch (IOException exception) {
+            plugin.getLogger().log(Level.SEVERE, "Could not save dimension-sync to data.yml.", exception);
+            return false;
+        }
+    }
+
+    private boolean loadDimensionSync(boolean configDefault) {
+        if (!dataFile.exists()) {
+            return configDefault;
+        }
+        try {
+            YamlConfiguration yaml = new YamlConfiguration();
+            yaml.load(dataFile);
+            if (!yaml.contains("dimension-sync")) {
+                return configDefault;
+            }
+            return yaml.getBoolean("dimension-sync");
+        } catch (Exception exception) {
+            plugin.getLogger().log(Level.WARNING, "Could not read data.yml. Using config.yml dimension-sync.", exception);
+            return configDefault;
+        }
     }
 }

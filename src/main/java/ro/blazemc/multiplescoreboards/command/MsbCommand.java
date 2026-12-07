@@ -44,6 +44,7 @@ public final class MsbCommand implements CommandExecutor, TabCompleter {
             case "show" -> show(sender, args);
             case "reset" -> reset(sender, args);
             case "list" -> list(sender);
+            case "enabledimensionsync" -> dimensionSync(sender, args);
             default -> {
                 messages().send(sender, "unknown-subcommand");
                 yield true;
@@ -112,6 +113,8 @@ public final class MsbCommand implements CommandExecutor, TabCompleter {
             sender.sendMessage(line("&7Fallback: &f" + (config.settings().fallbackScoreboard().isEmpty() ? "(hide)" : config.settings().fallbackScoreboard())));
             sender.sendMessage(line("&7Animations: &f" + config.animations().size()));
             sender.sendMessage(line("&7Configured boards: &f" + config.scoreboards().size()));
+            sender.sendMessage(line("&7Dimension sync: &f" + plugin.dimensionSync()));
+            sender.sendMessage(line("&7Logical world: &f" + ro.blazemc.multiplescoreboards.world.WorldDimensions.overworldName(target.getWorld().getName())));
         }
         for (String compatibility : plugin.compatibility().debugLines()) {
             sender.sendMessage(line("&7" + compatibility));
@@ -184,6 +187,39 @@ public final class MsbCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
+    private boolean dimensionSync(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("multiplescoreboards.admin") && !sender.hasPermission("multiplescoreboards.reload")) {
+            messages().send(sender, "no-permission");
+            return true;
+        }
+        if (args.length < 2) {
+            messages().send(sender, "dimension-sync-status", "state", plugin.dimensionSync() ? "true" : "false");
+            return true;
+        }
+        Boolean value = parseToggle(args[1]);
+        if (value == null) {
+            messages().send(sender, "usage-dimension-sync");
+            return true;
+        }
+        if (!plugin.setDimensionSync(value)) {
+            messages().send(sender, "reload-failed");
+            return true;
+        }
+        messages().send(sender, value ? "dimension-sync-enabled" : "dimension-sync-disabled");
+        return true;
+    }
+
+    private static Boolean parseToggle(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        return switch (raw.toLowerCase(Locale.ROOT)) {
+            case "true", "on", "yes", "enable", "enabled", "1" -> true;
+            case "false", "off", "no", "disable", "disabled", "0" -> false;
+            default -> null;
+        };
+    }
+
     private void sendHelp(CommandSender sender, String label) {
         sender.sendMessage(messages().rawComponent("&aMultipleScoreboards &7commands"));
         sender.sendMessage(line("&e/" + label + " &8- &fHelp"));
@@ -192,6 +228,7 @@ public final class MsbCommand implements CommandExecutor, TabCompleter {
         sender.sendMessage(line("&e/" + label + " debug [player] &8- &fShow assignment diagnostics"));
         sender.sendMessage(line("&e/" + label + " show <player> <scoreboard> &8- &fForce a scoreboard"));
         sender.sendMessage(line("&e/" + label + " reset <player> &8- &fReturn to automatic selection"));
+        sender.sendMessage(line("&e/" + label + " enabledimensionsync <true|false> &8- &fSync nether/end with overworld"));
     }
 
     private Messages messages() {
@@ -209,6 +246,7 @@ public final class MsbCommand implements CommandExecutor, TabCompleter {
             List<String> allowed = new ArrayList<>();
             if (hasAdmin(sender, "multiplescoreboards.reload")) {
                 allowed.add("reload");
+                allowed.add("enabledimensionsync");
             }
             if (hasAdmin(sender, "multiplescoreboards.debug")) {
                 allowed.add("debug");
@@ -235,6 +273,9 @@ public final class MsbCommand implements CommandExecutor, TabCompleter {
             }
             List<String> names = Bukkit.getOnlinePlayers().stream().map(Player::getName).collect(Collectors.toList());
             return StringUtil.copyPartialMatches(args[1], names, new ArrayList<>());
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("enabledimensionsync") && hasAdmin(sender, "multiplescoreboards.reload")) {
+            return StringUtil.copyPartialMatches(args[1], List.of("true", "false"), new ArrayList<>());
         }
         if (args.length == 3 && args[0].equalsIgnoreCase("show") && hasAdmin(sender, "multiplescoreboards.show")) {
             PluginConfiguration config = plugin.configuration();

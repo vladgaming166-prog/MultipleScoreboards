@@ -35,6 +35,10 @@ public final class Messages {
         values.put("disabled", "&cScoreboards are disabled.");
         values.put("usage-show", "&eUsage: &f/msb show <player> <scoreboard>");
         values.put("usage-reset", "&eUsage: &f/msb reset <player>");
+        values.put("usage-dimension-sync", "&eUsage: &f/msb enabledimensionsync <true|false>");
+        values.put("dimension-sync-enabled", "&aDimension sync enabled. world_nether and world_the_end now use the overworld scoreboard.");
+        values.put("dimension-sync-disabled", "&eDimension sync disabled. Nether and end use their own conditions again.");
+        values.put("dimension-sync-status", "&7Dimension sync is currently &f{state}&7.");
         return new Messages("&8[&aMSB&8]&r ", values);
     }
 
