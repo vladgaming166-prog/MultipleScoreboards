@@ -10,7 +10,7 @@ echo.
 where java >nul 2>&1
 if errorlevel 1 (
     echo ERROR: Java was not found on PATH.
-    echo Install Java 25 or newer (required by Paper 26.x), then run BUILD.bat again.
+    echo Install Java 25 or newer (required by Paper 26.1.2), then run BUILD.bat again.
     echo.
     pause
     exit /b 1

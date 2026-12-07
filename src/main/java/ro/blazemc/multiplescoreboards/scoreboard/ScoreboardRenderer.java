@@ -47,11 +47,10 @@ public final class ScoreboardRenderer {
         }
         Scoreboard board = manager.getNewScoreboard();
         Objective objective = board.registerNewObjective(OBJECTIVE_NAME, Criteria.DUMMY, Component.empty());
-        objective.setDisplaySlot(DisplaySlot.SIDEBAR);
         try {
             objective.numberFormat(NumberFormat.blank());
         } catch (Throwable ignored) {
-            // Older Paper builds without blank number format still work; numbers stay visible.
+            // Paper 26.1.2 supports blank number format; keep a fallback if a fork differs.
         }
 
         Team[] teams = new Team[PlayerSession.MAX_LINES];
@@ -65,9 +64,7 @@ public final class ScoreboardRenderer {
             teams[i] = team;
             entries[i] = entry;
         }
-        PlayerSession session = new PlayerSession(player, board, objective, teams, entries);
-        applyScoreboard(player, session, true);
-        return session;
+        return new PlayerSession(player, board, objective, teams, entries);
     }
 
     public void applyScoreboard(Player player, PlayerSession session, boolean reclaim) {
@@ -98,14 +95,22 @@ public final class ScoreboardRenderer {
     }
 
     public void hide(PlayerSession session) {
-        if (session == null || !session.sidebarVisible()) {
-            if (session != null) {
-                session.sidebarVisible(false);
-            }
+        if (session == null) {
             return;
         }
-        session.objective().setDisplaySlot(null);
+        try {
+            if (session.objective().getDisplaySlot() != null) {
+                session.objective().setDisplaySlot(null);
+            }
+        } catch (IllegalStateException ignored) {
+            // Objective already unregistered during shutdown.
+        }
         session.sidebarVisible(false);
+        Player player = session.player();
+        ScoreboardManager manager = Bukkit.getScoreboardManager();
+        if (player != null && player.isOnline() && manager != null && player.getScoreboard() == session.scoreboard()) {
+            player.setScoreboard(manager.getMainScoreboard());
+        }
     }
 
     public void show(PlayerSession session) {

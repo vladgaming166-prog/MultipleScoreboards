@@ -1,5 +1,6 @@
 package ro.blazemc.multiplescoreboards.scoreboard;
 
+import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import ro.blazemc.multiplescoreboards.config.PluginConfiguration;
 import ro.blazemc.multiplescoreboards.config.PluginSettings;
@@ -157,11 +158,8 @@ public final class ScoreboardService {
     public void reapplyAll(boolean log) {
         PluginConfiguration config = configuration.get();
         int applied = 0;
-        for (PlayerSession session : sessions.all()) {
-            Player player = session.player();
-            if (player == null || !player.isOnline()) {
-                continue;
-            }
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            PlayerSession session = session(player);
             session.invalidateConditionCheck();
             session.invalidateRenderCache();
             assign(session, true);
