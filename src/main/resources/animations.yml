@@ -17,9 +17,9 @@ animations:
   welcome:
     change-interval: 300
     texts:
-      - "&aWelcome!"
-      - "&2Welcome!"
-      - "&eWelcome!"
+      - "<gradient:#00FF00:#00FFFF>Welcome!</gradient>"
+      - "<gradient:#00FFFF:#0000FF>Welcome!</gradient>"
+      - "<gradient:#0000FF:#00FF00>Welcome!</gradient>"
 
   rainbow:
     change-interval: 100

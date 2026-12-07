@@ -25,6 +25,15 @@
 # Animations: %animation:name%  (defined in animations.yml)
 # Placeholders: PlaceholderAPI when installed, plus built-in %player%, %world%,
 # %online%, %max_players%, %ping%, %server%.
+#
+# Text formatting (TAB + MiniMessage, works in titles, lines and animations):
+#   &a &l §c                  legacy colors / decorations
+#   <#00FF00>text</#00FF00>   hex color (same open/close) or gradient (different)
+#   &#00FF00  {#00FF00}  #00FF00  #<00FF00>  &x&0&0&F&F&0&0
+#   {#00FF00>}text{#FF0000<}  and  <$#00FF00>text<$#FF0000>
+#   <gradient:#00FF00:#00FFFF:#0000FF>multi-stop</gradient>
+#   <white> <bold> ... </bold> </white>
+#   <shadow:black:1>  <shadow:#000000:0.5>   real component shadow (Paper 26.1.2)
 
 settings:
   enabled: true
@@ -86,17 +95,17 @@ scoreboards:
     display-condition:
       - "%world%=lobby"
     priority: 100
-    title: "%animation:server-name%"
+    title: "<shadow:black:1><gradient:#00FF00:#00FFFF:#0000FF>BlazeMC</gradient></shadow>"
     lines:
-      - "&7&m--------------------"
+      - "<gray>--------------------</gray>"
       - "%animation:welcome%"
-      - "&fWelcome, &a%player%"
       - ""
-      - "&fRank: &a%luckperms_prefix%"
-      - "&fPlayers: &a%online%&7/&a%max_players%"
+      - "<white>Welcome, <gradient:#00FF00:#00FFFF>%player%</gradient></white>"
+      - "<gray>Rank: <gold>%luckperms_prefix%</gold></gray>"
+      - "<white>Players: <gradient:#00FF00:#FFFF00>%online%</gradient></white>"
       - ""
-      - "&ewww.blazemc.ro"
-      - "&7&m--------------------"
+      - "<gradient:#00FF00:#00FFFF:#0000FF>play.blazemc.ro</gradient>"
+      - "<gray>--------------------</gray>"
 
   survival:
     display-condition:

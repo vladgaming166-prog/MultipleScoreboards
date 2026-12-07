@@ -31,6 +31,9 @@ repositories {
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:26.1.2.build.+'
     compileOnly 'me.clip:placeholderapi:2.11.6'
+    testImplementation 'io.papermc.paper:paper-api:26.1.2.build.+'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.named('jar', Jar) {
@@ -52,6 +55,10 @@ processResources {
     filesMatching('plugin.yml') {
         expand props
     }
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
 }
 
 tasks.register('printJarPath') {

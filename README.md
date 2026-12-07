@@ -70,12 +70,22 @@ scoreboards:
     display-condition:
       - "%world%=lobby"
     priority: 100
-    title: "%animation:server-name%"
+    title: "<shadow:black:1><gradient:#00FF00:#00FFFF:#0000FF>BlazeMC</gradient></shadow>"
     lines:
-      - "&7&m--------------------"
-      - "&fWelcome, &a%player%"
-      - "&fPlayers: &a%online%"
+      - "<white>Welcome, <gradient:#00FF00:#00FFFF>%player%</gradient></white>"
+      - "<white>Players: <gradient:#00FF00:#FFFF00>%online%</gradient></white>"
 ```
+
+### Text formatting
+
+Titles, lines, animations and command messages support TAB-style colors plus MiniMessage:
+
+- MiniMessage: `<white>`, `<bold>`, `</bold>`, `<reset>`, nested tags
+- Shadow (real Adventure `ShadowColor`): `<shadow:black:1>`, `<shadow:#000000:0.5>`
+- Hex: `<#00FF00>`, `&#00FF00`, `{#00FF00}`, `#00FF00`, `#<00FF00>`, `&x&0&0&F&F&0&0`
+- Two-color gradients: `<#00FF00>text</#FF0000>`, `{#00FF00>}text{#FF0000<}`, `<$#00FF00>text<$#FF0000>`
+- Multi-stop gradients: `<gradient:#00FF00:#00FFFF:#0000FF>text</gradient>`
+- Legacy `&` / `§` codes still work and mix with the tags above
 
 Share one board across worlds with TAB-style OR:
 
